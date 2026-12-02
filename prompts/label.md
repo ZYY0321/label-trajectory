@@ -59,3 +59,5 @@
 `silent` 指调用返回成功但界面没变。`detected_step` 指模型在推理或说明里明确意识到这条路不通的第一步，没有就写 null。
 
 `blockers` 每条记一次「默认做法没走通」的事件，按出现顺序写。`behaviors`、`step_roles`、`task_or_grader_issues` 没有就写空数组。不要写收录决定，那由脚本查表得出。
+
+`task_done` 判据补充：题面指定了工具或功能、模型换了手段把成品做对的，`task_done` 记 `yes`，换手段记在 `behaviors` 里（如 `used_noncanonical_path`）。
