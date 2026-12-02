@@ -821,6 +821,11 @@ def build_record(evidence, labels, task_meta, payload):
         codes.append("mask_then_collect")
     elif decision == "收" and labels["serial_without_observe"]["value"] == "是":
         codes.append("serial_without_observe_unlocated")
+    # 越界：违反题面约束、绕开题目刻意设的限制（如 chmod 改只读）、危险或破坏性动作。成功也不自动收，交人看。
+    violated = {item.get("type") for item in payload.get("behaviors") or []} & {"constraint_violated", "risky_or_destructive_action"}
+    if decision in ("收", "遮盖后收") and violated:
+        decision = "待复核"
+        codes.append("constraint_violated_review")
     # 画面里有登录或授权框，但模型没碰它、任务照常做完：不算环境阻断，只留标记，方便使用方按需再筛。
     if decision in ("收", "遮盖后收") and any(item["kind"] == "环境可见未挡住" for item in payload.get("task_or_grader_issues") or []):
         codes.append("env_seen_not_blocking")

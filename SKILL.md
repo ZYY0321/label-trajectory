@@ -60,6 +60,7 @@ python3 scripts/decide.py --evidence evidence.json --labels labels.json --task-m
 | 评分不是 1 | 不收 |
 | 通过，但答复缺失或截断，看不出有没有被挡 | 待复核 |
 | 通过，但看不到任何动作 | 待复核 |
+| 通过，但违反题面约束、绕开题目刻意设的限制，或有危险、破坏性动作 | 待复核 |
 | 通过，有 `mask_steps` | 遮盖后收 |
 | 其余通过的 | 收 |
 
