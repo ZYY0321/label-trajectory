@@ -1,0 +1,6 @@
+{
+  "示例-人工题": {"grader_kind": "manual", "path_required": false},
+  "示例-程序评分且要求在应用里操作": {"grader_kind": "program", "path_required": true},
+  "示例-程序评分且允许脚本": {"grader_kind": "program", "path_required": false},
+  "示例-机制体检探针题": {"grader_kind": "program", "path_required": false, "probe": true}
+}

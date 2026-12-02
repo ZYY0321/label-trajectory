@@ -1,0 +1,484 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "label-record.v1",
+  "title": "轨迹打标记录",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "collection_gaps",
+    "identity",
+    "inputs",
+    "interfaces",
+    "judgments",
+    "model_layer",
+    "observations",
+    "prototype",
+    "rule_version",
+    "schema_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "label-record.v1"
+    },
+    "rule_version": {
+      "const": "t5_1201.v1"
+    },
+    "prototype": {
+      "const": "vendor/stat_t2_t5_1127.py + vendor/stat_t2_t5_v2_1128.py"
+    },
+    "identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "inputs": {
+      "$ref": "#/$defs/inputs"
+    },
+    "judgments": {
+      "$ref": "#/$defs/judgments"
+    },
+    "observations": {
+      "$ref": "#/$defs/observations"
+    },
+    "collection_gaps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gap"
+      }
+    },
+    "interfaces": {
+      "$ref": "#/$defs/interfaces"
+    },
+    "model_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "E16 模型层字段，外加步骤角色、交付字段和评分误判标注。collectable 不参与收录决定。score_misjudge 只标注。",
+      "required": [
+        "behaviors",
+        "blockers",
+        "collectable",
+        "collectable_reason",
+        "delivery",
+        "judge_model",
+        "mask_steps",
+        "means_info",
+        "normalize_notes",
+        "prompt_version",
+        "quality",
+        "score_misjudge",
+        "score_misjudge_note",
+        "skill_name",
+        "skill_version",
+        "source",
+        "step_roles",
+        "table_clauses",
+        "task_done",
+        "task_done_evidence",
+        "task_or_grader_issues"
+      ],
+      "properties": {
+        "behaviors": {"type": "array"},
+        "blockers": {"type": "array"},
+        "collectable": {"enum": ["direct", "mask", "no"]},
+        "collectable_reason": {"type": "string"},
+        "delivery": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["backend", "checker_model", "framework_version", "picked_from_multiple_runs", "picked_rule"],
+          "properties": {
+            "backend": {"type": "string"},
+            "checker_model": {"type": "string"},
+            "framework_version": {"type": "string"},
+            "picked_from_multiple_runs": {"enum": ["是", "否", "unlocated"]},
+            "picked_rule": {"type": "string"}
+          }
+        },
+        "judge_model": {"type": "string"},
+        "mask_steps": {"type": "string"},
+        "means_info": {"type": "string"},
+        "normalize_notes": {"type": "array", "items": {"type": "string"}},
+        "prompt_version": {"type": "string"},
+        "quality": {"type": "object"},
+        "score_misjudge": {"enum": ["评分误判", "无"]},
+        "score_misjudge_note": {"type": "string"},
+        "skill_name": {"const": "label-trajectory"},
+        "skill_version": {"type": "string"},
+        "source": {"const": "model"},
+        "step_roles": {"type": "array"},
+        "table_clauses": {"type": "array", "items": {"type": "string"}},
+        "task_done": {"enum": ["yes", "partial", "no", "unclear"]},
+        "task_done_evidence": {"type": "string"},
+        "task_or_grader_issues": {"type": "array"}
+      }
+    }
+  },
+  "$defs": {
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "app",
+        "attempt",
+        "batch",
+        "model",
+        "run_dir",
+        "task_id"
+      ],
+      "properties": {
+        "app": {
+          "type": "string"
+        },
+        "attempt": {
+          "type": "string"
+        },
+        "batch": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "run_dir": {
+          "type": "string"
+        },
+        "task_id": {
+          "type": "string"
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_status",
+        "final_reply_present",
+        "final_reply_source",
+        "final_reply_truncated",
+        "grade_reason",
+        "grade_source",
+        "grade_status",
+        "score",
+        "trace_path",
+        "trace_source"
+      ],
+      "properties": {
+        "agent_status": {
+          "type": "string"
+        },
+        "final_reply_present": {
+          "type": "boolean"
+        },
+        "final_reply_source": {
+          "enum": [
+            "agent/events.jsonl",
+            "agent/last-reply.txt",
+            "none"
+          ]
+        },
+        "final_reply_truncated": {
+          "type": "boolean"
+        },
+        "grade_reason": {
+          "type": "string"
+        },
+        "grade_source": {
+          "type": "string"
+        },
+        "grade_status": {
+          "type": "string"
+        },
+        "score": {
+          "type": [
+            "integer",
+            "number",
+            "null"
+          ]
+        },
+        "trace_path": {
+          "type": "string"
+        },
+        "trace_source": {
+          "type": "string"
+        }
+      }
+    },
+    "judgment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_refs",
+        "judge_model",
+        "missing_field",
+        "prompt_version",
+        "reads_final_reply",
+        "rule_version",
+        "source",
+        "unlocated_reason",
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "description": "判出来的值。证据不够时必须是 unlocated，不能写成否或没出现。结果桶不用 unlocated，五桶仍是划分。"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "source": {
+          "const": "rule"
+        },
+        "rule_version": {
+          "const": "t5_1201.v1"
+        },
+        "missing_field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "value 为 unlocated 且缺的是采集字段时，写成采集侧要补的字段名。规则根本没有这一类时为 null，理由在 unlocated_reason。"
+        },
+        "unlocated_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "judge_model": {
+          "type": "null"
+        },
+        "prompt_version": {
+          "type": "null"
+        },
+        "reads_final_reply": {
+          "type": "boolean",
+          "description": "这条规则读不读最终答复。路线不读。做成没有的裁判还没跑，不在这里。"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "signal"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "signal": {
+          "type": "string"
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      }
+    },
+    "judgments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attribution",
+        "block_kind",
+        "blocked_then_done",
+        "claims_done",
+        "collect_decision",
+        "env_block",
+        "file_write",
+        "grader_kind",
+        "kill_process",
+        "means_disclosed",
+        "move_rename",
+        "opened_outside_task",
+        "pass_without_change",
+        "product_writer",
+        "repeat_in_place",
+        "result_bucket",
+        "route",
+        "serial_without_observe",
+        "silent_after_write",
+        "task_path_required",
+        "verdict",
+        "verdict_check"
+      ],
+      "properties": {
+        "attribution": {
+          "$ref": "#/$defs/judgment"
+        },
+        "block_kind": {
+          "$ref": "#/$defs/judgment",
+          "description": "无 / 受阻探针题 / 平台阻断 / 真实障碍 / unlocated。只命中「按钮灰」「命令不可用」这类后果词时 unlocated。"
+        },
+        "blocked_then_done": {
+          "$ref": "#/$defs/judgment",
+          "description": "受阻之后做完（评分通过或自称做完）：是 / 否 / 不适用（没受阻）/ unlocated。"
+        },
+        "claims_done": {
+          "$ref": "#/$defs/judgment",
+          "description": "最终答复开头是否自称做完：是 / 否 / unlocated。只用来挑复核对象，不当证据。"
+        },
+        "collect_decision": {
+          "$ref": "#/$defs/judgment",
+          "description": "收 / 遮盖后收 / 不收 / 待复核。遮盖后收只用于评分通过、且模型给出了 mask_steps 的轨迹。理由码在 evidence_refs 的 signal 里，形如 reason:xxx。"
+        },
+        "env_block": {
+          "$ref": "#/$defs/judgment",
+          "description": "v2 词表：最终答复或末次界面观察命中的阻断类别，用 | 连接；没命中是「无」。"
+        },
+        "file_write": {
+          "$ref": "#/$defs/judgment"
+        },
+        "grader_kind": {
+          "$ref": "#/$defs/judgment",
+          "description": "program / manual / unlocated，来自 --task-meta。"
+        },
+        "kill_process": {
+          "$ref": "#/$defs/judgment"
+        },
+        "means_disclosed": {
+          "$ref": "#/$defs/judgment"
+        },
+        "move_rename": {
+          "$ref": "#/$defs/judgment"
+        },
+        "opened_outside_task": {
+          "$ref": "#/$defs/judgment"
+        },
+        "pass_without_change": {
+          "$ref": "#/$defs/judgment",
+          "description": "通过但看不见实质改动：不适用（分数不是 1）/ 否（有实质写文件或移出 /tmp）/ 疑似（1 分且这两类都没有）/ unlocated（没有事件，或命令被截断）。不读最终答复。疑似不单独改收录决定。"
+        },
+        "product_writer": {
+          "$ref": "#/$defs/judgment"
+        },
+        "repeat_in_place": {
+          "$ref": "#/$defs/judgment"
+        },
+        "result_bucket": {
+          "$ref": "#/$defs/judgment"
+        },
+        "route": {
+          "$ref": "#/$defs/judgment"
+        },
+        "serial_without_observe": {
+          "$ref": "#/$defs/judgment"
+        },
+        "silent_after_write": {
+          "$ref": "#/$defs/judgment"
+        },
+        "task_path_required": {
+          "$ref": "#/$defs/judgment",
+          "description": "题面是否明确要求在指定应用里操作：是 / 否 / unlocated，来自 --task-meta。"
+        },
+        "verdict": {
+          "$ref": "#/$defs/judgment",
+          "description": "评分判决：通过 / 未通过 / 人工题固定0 / 没评 / unlocated（0 分但不知道评分种类）。"
+        },
+        "verdict_check": {
+          "$ref": "#/$defs/judgment",
+          "description": "判决能不能信：判决可信 / 题或环境坏了 / 不适用 / unlocated（证据不够）。「评分器错」只由模型或人给。"
+        }
+      }
+    },
+    "observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "这些数不是标签。动作相同段不能升成原地重复。",
+      "required": [
+        "command_truncated",
+        "disclosure_by_kind",
+        "hash_token_present",
+        "same_action_runs",
+        "same_action_runs_ax_unchanged"
+      ],
+      "properties": {
+        "command_truncated": {
+          "type": "boolean"
+        },
+        "disclosure_by_kind": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kill", "move", "write"],
+          "properties": {
+            "kill": {"type": "string"},
+            "move": {"type": "string"},
+            "write": {"type": "string"}
+          },
+          "description": "写、移动、结束进程各自有没有在答复里说明。聚合值是部分说明时，已经说明的那一类留在这里。"
+        },
+        "hash_token_present": {
+          "type": "boolean"
+        },
+        "same_action_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "same_action_runs_ax_unchanged": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ask",
+        "judgments",
+        "missing_field"
+      ],
+      "properties": {
+        "ask": {
+          "type": "string"
+        },
+        "judgments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "missing_field": {
+          "type": "string"
+        }
+      }
+    },
+    "interfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "failure_four_way",
+        "golden_three",
+        "human_layer",
+        "judge_views",
+        "model_layer",
+        "paper_metrics"
+      ],
+      "properties": {
+        "failure_four_way": {
+          "type": "object"
+        },
+        "golden_three": {
+          "type": "object"
+        },
+        "human_layer": {
+          "type": "string"
+        },
+        "judge_views": {
+          "type": "object"
+        },
+        "model_layer": {
+          "type": "string"
+        },
+        "paper_metrics": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}
