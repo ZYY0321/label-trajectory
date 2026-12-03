@@ -37,7 +37,7 @@ CHANNELS = {"observe", "execute", "both", "unknown"}
 
 REAL_OBSTACLE_ON = False
 BLOCK_ORIGIN = {
-    ("登录页挡住", "WPS"): "真实障碍",
+    ("登录页挡住", "WPS"): None,  # 12-03 21:47 荧滢定：WPS 登录窗关掉后任务做完不算挡住；不做来源，照常按 task_done 判
     ("登录页挡住", "*"): "平台阻断",
     ("付费或团队锁", "*"): "平台阻断",
     ("手机验证", "*"): "平台阻断",
