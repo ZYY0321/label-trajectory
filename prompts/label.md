@@ -5,7 +5,7 @@
 ```json
 {
   "skill_name": "label-trajectory",
-  "skill_version": "2026-12-02",
+  "skill_version": "v5-1204",
   "judge_model": "模型名",
   "prompt_version": "prompts/label.md",
   "task_done": "yes|partial|no|unclear",

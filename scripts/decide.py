@@ -15,7 +15,7 @@ from pathlib import Path
 RULE_VERSION = "t5_1201.v1"
 SCHEMA_VERSION = "label-record.v1"
 PROTOTYPE = "vendor/stat_t2_t5_1127.py + vendor/stat_t2_t5_v2_1128.py"
-SKILL_VERSION = "2026-12-01"
+SKILL_VERSION = "v5-1204"
 
 # 11-29、11-30 收录表里要原句留下的口径。决定只按这张表映射，不另加规则。
 PHRASE_NO_BASELINE = "不要求开跑前基线"

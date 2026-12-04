@@ -1,5 +1,10 @@
 # 更新记录
 
+## v5-1204（2026-12-04）
+
+- **补充题号应用映射**：`scripts/collect.py` 的 `app_of(task_id)` 补充识别 `psn-`/`psf-`（Photoshop）、`wb-`/`e12`/`e13`/`e33-`（WPS）、`jb-`（剪映）、`mt-`（美图秀秀）、`lo-`（LibreOffice）及 `mech-<app>`，避免新题与基础题归为「未定位」。
+- **版本标识同步**：`scripts/collect.py`、`scripts/decide.py`、`prompts/label.md` 的 `skill_version` 统一同步为 `v5-1204`；判定规则表与 `v5-1203`（`ce9d4b9`）完全一致。
+
 ## v5-1203（2026-12-03）
 
 - **WPS 登录窗规则改定**（荧滢 12-03 21:47 定）：模型关掉 WPS 启动时的登录窗、把任务做完，不算挡住。`reference/判据细则.md` 第 11 行和 `scripts/decide.py` 的 `("登录页挡住", "WPS")` 映射（现为不做来源，照常按 task_done 判）同步改。登录窗拦住、任务没做完，仍算 `登录页挡住`。

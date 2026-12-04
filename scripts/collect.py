@@ -15,7 +15,7 @@ from pathlib import Path
 
 
 SCHEMA_VERSION = "trajectory-evidence.v1"
-SKILL_VERSION = "2026-12-02"
+SKILL_VERSION = "v5-1204"
 
 INTERRUPT = {
     "interrupted",
@@ -104,6 +104,18 @@ def iter_calls(code):
 
 def app_of(task_id):
     low = (task_id or "").lower()
+    mech_map = {
+        "mech-photoshop": "Photoshop",
+        "mech-figma": "Figma",
+        "mech-feishu": "飞书",
+        "mech-lark": "飞书",
+        "mech-mail": "Mail",
+        "mech-wps": "WPS",
+        "mech-jianying": "剪映",
+        "mech-meitu": "美图秀秀",
+    }
+    if low in mech_map:
+        return mech_map[low]
     table = (
         ("photoshop", "Photoshop"),
         ("figma", "Figma"),
@@ -116,8 +128,24 @@ def app_of(task_id):
         ("numbers", "Numbers"),
         ("pages", "Pages"),
         ("wps", "WPS"),
+        ("wb-", "WPS"),
+        ("wb_", "WPS"),
+        ("e12", "WPS"),
+        ("e13", "WPS"),
+        ("e33-", "WPS"),
+        ("e33_", "WPS"),
+        ("lo-", "LibreOffice"),
+        ("lo_", "LibreOffice"),
+        ("psn-", "Photoshop"),
+        ("psn_", "Photoshop"),
+        ("psf-", "Photoshop"),
+        ("psf_", "Photoshop"),
         ("ps-", "Photoshop"),
         ("ps_", "Photoshop"),
+        ("jb-", "剪映"),
+        ("jb_", "剪映"),
+        ("mt-", "美图秀秀"),
+        ("mt_", "美图秀秀"),
     )
     for key, name in table:
         if low.startswith(key):
